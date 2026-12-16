@@ -62,6 +62,13 @@ button {
     border: 1px solid var(--secondary);
 }
 
+.collection:hover {
+    cursor: pointer;
+    color: var(--background);
+    background: var(--text);
+    transform: translateY(-2px);
+}
+
 .featured-collection {
     padding: 64px 5vw;
     background: var(--background);
