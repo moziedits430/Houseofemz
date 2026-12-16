@@ -1,0 +1,244 @@
+/* About page only. Base, header and footer come from ProductDesign.css */
+
+/* ---------- Hero ---------- */
+.about-hero {
+    background: linear-gradient(45deg, var(--footer), var(--primary));
+    text-align: center;
+    padding: 120px 5vw;
+}
+
+.about-hero h1 {
+    font-family: "Lavishly Yours", cursive;
+    font-weight: 400;
+    font-size: 90px;
+    color: var(--secondary);
+}
+
+.about-hero .tagline {
+    font-size: 22px;
+    margin: 8px 0;
+}
+
+.about-hero p {
+    color: var(--text);
+}
+
+/* ---------- Buttons (links, so they skip the global button style) ---------- */
+.btn {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 14px 32px;
+    border-radius: 15px;
+    background: var(--secondary);
+    color: white;
+    border: 1px solid var(--secondary);
+    font-size: 16px;
+}
+
+.btn:hover {
+    background: white;
+    color: var(--secondary);
+}
+
+.btn.outline {
+    background: transparent;
+    color: white;
+    border-color: white;
+}
+
+.btn.outline:hover {
+    background: white;
+    color: var(--secondary);
+}
+
+/* ---------- Sections ---------- */
+.about-section {
+    padding: 64px 5vw;
+    background: var(--background);
+}
+
+.about-section.alt {
+    background: var(--footer);
+}
+
+.about-section h2 {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 40px;
+    color: var(--secondary);
+    margin-bottom: 16px;
+}
+
+.center {
+    text-align: center;
+}
+
+.lead {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 32px;
+}
+
+/* Image + text */
+.split {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+}
+
+.split.reverse {
+    flex-direction: row-reverse;
+}
+
+.about-photo {
+    flex: 1;
+    max-width: 420px;
+    border-radius: 11px;
+    overflow: hidden;
+}
+
+.about-photo img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.about-text {
+    flex: 1;
+    max-width: 550px;
+}
+
+.about-text p {
+    margin-bottom: 14px;
+    line-height: 1.6;
+}
+
+.role {
+    color: var(--primary);
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.sign {
+    font-family: "Lavishly Yours", cursive;
+    font-size: 36px;
+    color: var(--secondary);
+}
+
+/* Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--background);
+    border: 1px solid var(--secondary);
+    border-radius: 10px;
+    padding: 24px;
+    text-align: center;
+}
+
+.alt .card {
+    background: white;
+}
+
+.card h3 {
+    color: var(--secondary);
+    margin-bottom: 8px;
+}
+
+.mission-vision {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.card.big {
+    background: var(--primary);
+    border-color: var(--secondary);
+    color: white;
+    padding: 40px 32px;
+}
+
+.card.big h3 {
+    color: white;
+    font-size: 28px;
+}
+
+/* ---------- Call to action ---------- */
+.cta {
+    background: var(--secondary);
+    color: white;
+    text-align: center;
+    padding: 72px 5vw;
+}
+
+.cta h2 {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 36px;
+}
+
+.cta p {
+    margin-top: 8px;
+}
+
+.cta .btn {
+    background: white;
+    color: var(--secondary);
+    margin: 28px 6px 0;
+}
+
+.cta .btn:hover {
+    background: var(--footer);
+}
+
+.cta .btn.outline {
+    background: transparent;
+    color: white;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+    .split,
+    .split.reverse {
+        flex-direction: column;
+        gap: 28px;
+    }
+
+    .about-photo {
+        max-width: 420px;
+        width: 100%;
+    }
+
+    .about-hero h1 {
+        font-size: 64px;
+    }
+}
+
+@media (max-width: 768px) {
+    .mission-vision {
+        grid-template-columns: 1fr;
+    }
+
+    .about-hero {
+        padding: 80px 5vw;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-hero h1 {
+        font-size: 48px;
+    }
+
+    .about-section h2 {
+        font-size: 30px;
+    }
+
+    .about-section {
+        padding: 40px 5vw;
+    }
+}

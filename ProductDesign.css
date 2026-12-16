@@ -1,0 +1,399 @@
+/* =========================================================
+   BASE (desktop first)
+   ========================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+body {
+    --primary: #985C64;
+    --secondary: #6E3D45;
+    --text: #2B2B2B;
+    --background: #fbf7f5;
+    --footer: #f3e4e4;
+    font-family: "Jost", Arial, sans-serif;
+    background-color: var(--background);
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ---------- Header ---------- */
+header {
+    display: flex;
+    background: var(--secondary);
+    gap: 24px;
+    padding: 12px 5vw;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header a {
+    color: var(--background);
+    font-size: 20px;
+    margin: 10px;
+}
+
+header a:hover {
+    color: var(--primary);
+}
+
+/* ---------- Product section ---------- */
+.product {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    padding: 32px 64px;
+    align-items: flex-start;
+}
+
+.product-image {
+    flex: 1;
+    max-width: 550px;
+    min-width: 0;
+}
+
+.product-description {
+    flex: 1;
+    max-width: 550px;
+    min-width: 0;
+}
+
+/* Desktop gallery: main photo + thumbnails (click to change) */
+.thumbnails {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.thumbnails img {
+    cursor: pointer;
+    width: 80px;
+}
+
+.thumbnails img.active {
+    outline: 2px solid var(--secondary);
+}
+
+/* Swipe gallery is hidden on desktop */
+.gallery {
+    display: none;
+}
+
+.product-description h2 {
+    font-size: 40px;
+    font-family: 'Times New Roman', Times, serif;
+    color: var(--primary);
+}
+
+.sizes {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.sizes p {
+    border: 1px solid var(--secondary);
+    padding: 20px;
+}
+
+.sizes p:hover,
+.sizes p:active {
+    color: var(--text);
+    background: var(--secondary);
+    cursor: pointer;
+}
+
+button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 20px 40px;
+    border: none;
+    background: var(--footer);
+}
+
+button:hover {
+    background: var(--background);
+    color: var(--secondary);
+}
+
+.description {
+    margin-top: 20px;
+    font-size: 15px;
+}
+
+.description h4 {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 30px;
+}
+
+.more-info {
+    margin-top: 24px;
+}
+
+.more-info p {
+    margin: 0 0 12px 0;
+}
+
+/* ---------- You may also like ---------- */
+.you-may-like {
+    padding: 64px 5vw;
+    background: var(--secondary);
+}
+
+.designs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));   /* desktop: 4 per row */
+    gap: 16px;
+}
+
+.designs a {
+    display: block;
+    min-width: 0;
+}
+
+.design {
+    height: 100%;
+    background: var(--footer);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.design img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+}
+
+.design-info {
+    padding: 8px 10px 12px;
+    color: var(--primary);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.design-info h1 {
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;          /* one line, cut with ... like Fashion Nova */
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.design-info p {
+    color: #6b6262;
+    font-size: 14px;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    background: var(--footer);
+    color: var(--text);
+    padding: 48px 5vw 24px;
+}
+
+.footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 32px;
+}
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-brand p {
+    max-width: 250px;
+    opacity: 0.85;
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer-column h4 {
+    margin-bottom: 4px;
+}
+
+.footer a {
+    color: var(--text);
+    opacity: 0.85;
+}
+
+.footer a:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(0, 0, 0, 0.15);
+    text-align: center;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+
+/* =========================================================
+   TABLET + PHONE  (1024px and below)
+   Everything that should apply to BOTH goes here.
+   ========================================================= */
+@media (max-width: 1024px) {
+
+    header {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    header a {
+        font-size: 16px;
+        margin: 6px;
+    }
+
+    /* Images on top, information below */
+    .product {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 24px;
+        padding: 16px 5vw 32px;
+    }
+
+    .product-image,
+    .product-description {
+        flex: none;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* Hide the click version */
+    #main-photo,
+    .thumbnails {
+        display: none;
+    }
+
+    /* Show the swipe version */
+    .gallery {
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .gallery::-webkit-scrollbar {
+        display: none;
+    }
+
+    .gallery img {
+        flex: 0 0 85%;              /* phone default: one image + a peek of the next */
+        scroll-snap-align: start;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+    }
+
+    .product-description h2 {
+        font-size: 32px;
+    }
+
+    .you-may-like {
+        padding: 40px 5vw;
+    }
+
+    .designs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));   /* tablet: 3 per row */
+        gap: 12px;
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+/* =========================================================
+   TABLET ONLY (481px - 1024px): about 1.5 images visible
+   ========================================================= */
+@media (min-width: 481px) and (max-width: 1024px) {
+
+    .gallery img {
+        flex: 0 0 48%;
+    }
+}
+
+
+/* =========================================================
+   SMALL PHONES (480px and below): tweaks only
+   ========================================================= */
+@media (max-width: 480px) {
+
+    .product-description h2 {
+        font-size: 26px;
+    }
+
+    .sizes {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .sizes p {
+        padding: 12px 16px;
+    }
+
+    button {
+        padding: 16px 20px;
+    }
+
+    .description h4 {
+        font-size: 24px;
+    }
+
+    .designs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));   /* phone: 2 per row */
+        gap: 8px;
+    }
+
+    .design-info h1 {
+        font-size: 13px;
+    }
+
+    .design-info p {
+        font-size: 13px;
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Fixes ---------- */
+/* Sizes are display only now */
+.sizes p:hover,
+.sizes p:active {
+    color: inherit;
+    background: transparent;
+    cursor: default;
+}
+
+.you-may-like > h1 {
+    color: var(--background);
+    margin-bottom: 24px;
+}

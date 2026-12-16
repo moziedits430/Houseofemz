@@ -1,0 +1,92 @@
+/* Contact page only. Base, header and footer come from ProductDesign.css */
+
+.contact-hero {
+    background: linear-gradient(45deg, var(--footer), var(--primary));
+    text-align: center;
+    padding: 100px 5vw;
+}
+
+.contact-hero h1 {
+    font-family: "Lavishly Yours", cursive;
+    font-weight: 400;
+    font-size: 90px;
+    color: var(--secondary);
+}
+
+.contact-section {
+    padding: 64px 5vw;
+    background: var(--background);
+}
+
+.contact-form {
+    max-width: 520px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.contact-form label {
+    color: var(--secondary);
+    font-weight: 500;
+    margin-top: 8px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    font-family: inherit;
+    font-size: 16px;
+    padding: 12px;
+    border: 1px solid var(--secondary);
+    border-radius: 10px;
+    background: white;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: 2px solid var(--primary);
+}
+
+/* Overrides the global button from ProductDesign.css */
+.contact-form button {
+    margin-top: 20px;
+    padding: 14px;
+    border-radius: 15px;
+    background: var(--secondary);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.contact-form button:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.contact-form button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#form-status {
+    text-align: center;
+    min-height: 24px;
+}
+
+#form-status.ok { color: #2e7d32; }
+#form-status.error { color: #b3261e; }
+
+.hp {
+    position: absolute;
+    left: -9999px;
+}
+
+@media (max-width: 1024px) {
+    .contact-hero h1 { font-size: 64px; }
+}
+
+@media (max-width: 480px) {
+    .contact-hero { padding: 70px 5vw; }
+    .contact-hero h1 { font-size: 48px; }
+    .contact-section { padding: 40px 5vw; }
+}
